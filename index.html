@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MUTEK TECH | İnsansız Sistemler & Otonomi</title>
+    <!-- Google Fonts & Bootstrap -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS -->
+    <link rel="icon" type="image/x-icon" href="assets/logoico.ico">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05070a;
+            color: #eef2ff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f1219; }
+        ::-webkit-scrollbar-thumb { background: #2a5c7e; border-radius: 8px; }
+        .bg-dark-card {
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(46, 82, 110, 0.4);
+            border-radius: 32px;
+        }
+        .bg-dark-panel {
+            background: #0b0f17;
+            border: 1px solid #1e2a3a;
+        }
+        .tech-border {
+            border-bottom: 2px solid #2c7da0;
+            width: 80px;
+            margin: 0.5rem 0 1rem 0;
+        }
+        .btn-mutek {
+            background: linear-gradient(95deg, #0f2c3b, #0a4c6e);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 30, 50, 0.5);
+        }
+        .btn-mutek:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(95deg, #1a4157, #0f6b94);
+            box-shadow: 0 12px 28px rgba(0, 160, 210, 0.3);
+        }
+        .btn-outline-mutek {
+            background: transparent;
+            border: 1.5px solid #2c7da0;
+            padding: 12px 28px;
+            color: whitesmoke;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn-outline-mutek:hover {
+            background: #1e5a78;
+            border-color: #3d9fd3;
+            color: white;
+            box-shadow: 0 10px 25px rgba(60, 157, 217, 0.4);
+            transform: translateY(-2px);
+        }
+        .hero-section {
+            background: radial-gradient(circle at 10% 30%, #07121c, #010101);
+            position: relative;
+        }
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.05"><path fill="none" stroke="%232c7da0" stroke-width="0.8" d="M0 400 L800 400 M400 0 L400 800 M200 200 L600 600 M200 600 L600 200"/><circle cx="400" cy="400" r="120" stroke="%232c7da0" stroke-width="1" fill="none"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #3c9ed9;
+            margin-bottom: 1rem;
+        }
+        .download-card {
+            background: #0a101c;
+            border-radius: 2rem;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid #1f3445;
+        }
+        .download-card:hover {
+            transform: scale(1.02);
+            border-color: #2c7da0;
+            box-shadow: 0 20px 35px -10px rgba(0, 150, 200, 0.2);
+        }
+        footer a {
+            color: #b9d9ff;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        footer a:hover { color: white; text-decoration: underline; }
+        .badge-tech {
+            background: #122c3b;
+            color: #9ad7ff;
+            font-size: 0.7rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        hr { border-color: #1e3a4d; }
+        .navbar { transition: all 0.3s; }
+        .nav-link { 
+            color: #cbd5e6 !important; 
+            font-weight: 500;
+            margin: 0 0.25rem;
+            transition: 0.2s;
+        }
+        .nav-link:hover { color: #5bc0ff !important; }
+        .logo-text { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .btn-mutek, .btn-outline-mutek { padding: 8px 18px; font-size: 0.8rem; }
+            .logo-text { font-size: 1.3rem; }
+        }
+        code {
+            background: #0f1722;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #9ad0f5;
+        }
+        .shield-icon {
+            background: linear-gradient(135deg, #1e4a6e, #0c2a3b);
+            border-radius: 60px;
+            width: 55px;
+            height: 55px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 0 15px rgba(44, 125, 160, 0.4);
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        .nav-item:hover {
+            text-shadow: 0 0 10px #2c7da0;
+        }
+        .download-btn-loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0a4c6e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            z-index: 9999;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            border-left: 4px solid #5bc0ff;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ÜST MENÜ (Logo + Hızlı Linkler) -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3" style="background: #03070ed9; backdrop-filter: blur(12px); border-bottom: 1px solid #1d3f53;">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white d-flex align-items-center gap-2" href="#">
+                <img src="assets/MUTEK-removebg-preview.png" width="50" height="50" alt="MUTEK Logo" style="filter: drop-shadow(0 0 6px #2c7da0);" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Cpolygon points=\'50,20 80,40 80,70 50,90 20,70 20,40\' fill=\'%231a5f7a\' stroke=\'%233db8e6\' stroke-width=\'2\'/%3E%3Ctext x=\'50\' y=\'65\' font-size=\'28\' text-anchor=\'middle\' fill=\'white\' font-weight=\'bold\'%3EM%3C/text%3E%3C/svg%3E'">
+                <span class="logo-text">MUTEK<span class="text-info">&nbsp;Tech</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background:#1f4d69;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="#anasayfa"><i class="fas fa-home me-1"></i>Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#teknoloji"><i class="fas fa-microchip me-1"></i>Teknolojiler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#indirmeler"><i class="fas fa-download me-1"></i>İndirmeler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#entegrasyon"><i class="fas fa-plug me-1"></i>Entegrasyon</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#iletisim"><i class="fas fa-envelope me-1"></i>İletişim</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="anasayfa" class="hero-section pt-5 pb-5">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <span class="badge-tech mb-2"><i class="fas fa-microchip me-1"></i> Savunma · MUTEK</span>
+                    <h1 class="display-4 fw-bold mt-3 hero-title">MUTEK İnsansız Sistemler<br><span class="text-info">Otonomi & Komuta Kontrol Yazılımı</span></h1>
+                    <p class="lead mt-4 opacity-75">Konvansiyonel bağımlılıkları ortadan kaldıran, tam bağımsız otonom karar alma mekanizması. Yapay zeka destekli hedef takibi ve elektronik harbe dayanıklı yapı.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#indirmeler" class="btn btn-mutek"><i class="fas fa-download me-2"></i> Yazılımları İndir</a>
+                        <a href="#teknoloji" class="btn btn-outline-mutek"><i class="fas fa-cogs me-2"></i> Keşfet</a>
+                    </div>
+                    <div class="mt-4 d-flex gap-3 flex-wrap">
+                        <div><i class="fas fa-check-circle text-info"></i> C++ / Python Core</div>
+                        <div><i class="fas fa-check-circle text-info"></i> TensorRT Inference</div>
+                        <div><i class="fas fa-check-circle text-info"></i> MIL-STD Dayanıklılık</div>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center" data-aos="fade-left">
+                    <div class="bg-dark-card p-4">
+                        <i class="fas fa-drone fa-5x text-info mb-3"></i>
+                        <h4>MUTEK Görüntü İşleme</h4>
+                        <p>Platform içi gömülü kontrol | Gerçek zamanlı görüntü işleme</p>
+                        <hr class="bg-info w-50 mx-auto">
+                        <p class="small">Tam otonom karar alma, jamming & GPS kesintisine karşı dayanıklı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEKNOLOJİ BÖLÜMÜ -->
+    <section id="teknoloji" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Gelişmiş Otonomi <span class="text-info">Mimari</span></h2>
+                <div class="tech-border mx-auto"></div>
+                <p class="col-lg-8 mx-auto">MUTEK yazılım ekosistemi: Edge Runtime + Control Panel ile olağanüstü durumsal farkındalık</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="flip-up">
+                    <div class="bg-dark-panel p-4 rounded-4 h-100">
+                        <i class="fas fa-brain feature-icon"></i>
+                        <h4>Yapay Zeka Hedef Takibi</h4>
+                        <p>Derin öğrenme ve nesne tespiti modelleri ile canlı video akışları üzerinden tehdit, personel veya araç unsurlarını gerçek zamanlı tespit ve takip.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="flip-up">
+                    <div class="bg-dark-panel p-4 rounded-4 h-100">
+                        <i class="fas fa-route feature-icon"></i>
+                        <h4>Otonom Rota & Engel Kaçınma</h4>
+                        <p>Platform, seyir esnasında karşılaştığı engelleri anlık algılar, rotasını dinamik optimize eder.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3" data-aos="zoom-in">
+                    <div class="bg-dark-panel p-4 rounded-4 h-100 d-flex flex-column">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="shield-icon">
+                                <i class="fas fa-shield-alt fa-2x text-info"></i>
+                            </div>
+                            <h4 class="mb-0 ms-2">Elektronik Harbe Dayanıklılık</h4>
+                        </div>
+                        <p>Yoğun sinyal karıştırma (Jamming) ve GPS kesintisi yaşanan muharebe ortamlarında, uç bilişim (Edge Intelligence) yetenekleri sayesinde otonom görev icrasını sürdürür veya önceden tanımlanmış güvenli bölgeye emniyetle geri döner.</p>
+                        <div class="mt-2"><i class="fas fa-satellite-dish text-info me-2"></i> Anti-Jamming | <i class="fas fa-map-marked-alt ms-2 text-info me-2"></i> GPS Redundant</div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3" data-aos="zoom-in">
+                    <div class="bg-dark-panel p-4 rounded-4 h-100">
+                        <i class="fas fa-microchip feature-icon"></i>
+                        <h5>Yüksek Performanslı Çekirdek</h5>
+                        <p>Donanım seviyesinde bellek yönetimi, otonomi motoru C++ ile optimize edilmiş, PyTorch ve TensorFlow modelleri TensorRT ile çalıştırılır.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İNDİRMELER - GERÇEK DOSYA İNDİRME BUTONLARI -->
+    <section id="indirmeler" class="py-5" style="background: #060b12;">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold"><i class="fas fa-download me-2"></i> MUTEK Yazılım Paketleri</h2>
+                <p class="text-secondary">Platform entegrasyonu ve simülasyon araçları – Sürüm 1.0</p>
+            </div>
+            <div class="row g-5">
+                <!-- SIMULATOR -->
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="download-card p-4 p-xl-5 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <i class="fas fa-robot fa-3x text-info"></i>
+                            <h3 class="fw-bold mb-0">MUTEK Simulator</h3>
+                            <span class="badge bg-primary ms-auto">v1.0.0</span>
+                        </div>
+                        <p>Otonom görev simülasyonu, sensör verisi üretimi ve yapay zeka model test ortamı.</p>
+                        <hr>
+                        <h5><i class="fas fa-gamepad me-2"></i> Nasıl Kullanılır?</h5>
+                        <ul class="small">
+                            <li>Windows exe dosyasını çalıştırın, sanal sensörlerle rota planlayın.</li>
+                            <li>Python API ile senaryolar oluşturun, otonom navigasyon test edin.</li>
+                            <li>Simülatör üzerinde algoritma doğrulama yapabilirsiniz.</li>
+                        </ul>
+                        <h5><i class="fas fa-code-branch me-2"></i> Kütüphaneler:</h5>
+                        <div><span class="badge-tech">Python 3.10</span> <span class="badge-tech">PyQt5</span> <span class="badge-tech">OpenCV</span> <span class="badge-tech">PyTorch</span> <span class="badge-tech">gRPC</span></div>
+                        <div class="mt-4 text-center">
+                            <a href="public/downloads/MUTEK_SIMULATOR.exe" class="btn btn-mutek w-100 download-btn" data-file="MUTEK_SIMULATOR.exe"><i class="fas fa-download me-2"></i> MUTEK_SIMULATOR.exe İndir (v1.0)</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- CONTROL PANEL -->
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="download-card p-4 p-xl-5 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <i class="fas fa-tachometer-alt fa-3x text-info"></i>
+                            <h3 class="fw-bold mb-0">MUTEK Control Panel</h3>
+                            <span class="badge bg-primary ms-auto">v1.0.0</span>
+                        </div>
+                        <p>Yer kontrol istasyonu: telemetri, video akışı, görev planlama ve AI komuta merkezi.</p>
+                        <hr>
+                        <h5><i class="fas fa-desktop me-2"></i> Kullanım</h5>
+                        <ul class="small">
+                            <li>Platforma gRPC ile bağlanın, otonom görev yükleyin.</li>
+                            <li>Anlık görüntü işleme ve hedef tespiti yapabilirsiniz.</li>
+                            <li>Harita üzerinde rota planlama ve canlı telemetri izleme.</li>
+                        </ul>
+                        <h5><i class="fas fa-layer-group me-2"></i> Kütüphaneler:</h5>
+                        <div><span class="badge-tech">Electron</span> <span class="badge-tech">React 18</span> <span class="badge-tech">gRPC-Web</span> <span class="badge-tech">Chart.js</span> <span class="badge-tech">Tailwind</span></div>
+                        <div class="mt-4 text-center">
+                            <a href="public/downloads/MUTEK_CONTROL_PANEL.exe" class="btn btn-mutek w-100 download-btn" data-file="MUTEK_CONTROL_PANEL.exe"><i class="fas fa-download me-2"></i> MUTEK_CONTROL_PANEL.exe İndir (v1.0)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 bg-dark-card p-4 text-center" data-aos="fade-up">
+                <h5><i class="fas fa-glasses me-2"></i> Geliştirici Notları</h5>
+                <p>C++17/20, Python, TensorRT, gRPC tabanlı. MIL-STD-461G uyumlu. Inno Setup ile paketlenmiştir. İndirme butonları assets/downloads klasöründeki dosyaları işaret eder.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENTEGRASYON SÜRECİ -->
+    <section id="entegrasyon" class="py-5">
+        <div class="container py-3">
+            <div class="row align-items-center">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <h2 class="fw-bold"><i class="fas fa-puzzle-piece me-2 text-info"></i> Platform Entegrasyon Süreci</h2>
+                    <p>MUTEK yazılım ekosistemi, donanım ve yazılım katmanında modüler yapı sunar:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-microchip text-info me-2"></i> <strong>Uçuş Kontrolörü Entegrasyonu:</strong> Ana uçuş kontrol kartı (Pixhawk/ArduPilot vb.) ile MAVLink protokolü.</li>
+                        <li class="mb-2"><i class="fas fa-camera text-info me-2"></i> <strong>Sensör Entegrasyonu:</strong> Lidar, termal, EO kamera verilerinin işlenmesi.</li>
+                        <li class="mb-2"><i class="fas fa-link text-info me-2"></i> <strong>MUTEK SDK & API:</strong> gRPC / REST ile <code>mutek_takeoff()</code>, <code>mutek_track_target()</code> komutları.</li>
+                    </ul>
+                    <div class="bg-dark-panel p-3 rounded-3 mt-3">
+                        <i class="fas fa-terminal me-2"></i> Örnek komut: <code>mutek_avoid_and_reroute()</code> – Dinamik engelden kaçma ve rota revizyonu.
+                    </div>
+                </div>
+                <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left">
+                    <div class="bg-dark-card p-4">
+                        <i class="fas fa-chalkboard-user fa-3x text-info mb-2"></i>
+                        <h4>MUTEK Edge Runtime</h4>
+                        <p>Gömülü cihazda çalışan otonomi motoru, sensör füzyonu ile anlık karar üretir. İletişim kopsa bile görev bağımsız devam eder.</p>
+                        <hr>
+                        <span class="badge-tech">C++20</span> <span class="badge-tech">PyTorch</span> <span class="badge-tech">OpenCV</span> <span class="badge-tech">TensorRT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="iletisim" class="pt-5 pb-4" style="background: #03070f; border-top: 1px solid #173e52;">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-5">
+                    <h4 class="fw-bold">MUTEK<span class="text-info">Tech</span></h4>
+                    <p>İnsansız Sistemler, Otonomi ve Komuta Kontrol Yazılımları. Savunma sanayi için yüksek dayanıklılıkta çözümler.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="https://www.linkedin.com/in/mustafa-yi%C4%9Fit-3898b030b/" target="_blank"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="https://www.youtube.com/@MUTEKTech" target="_blank"><i class="fab fa-youtube fa-2x"></i></a>
+                        <a href="https://www.printables.com/@Mustafayigit_4925297" target="_blank"><i class="fas fa-print fa-2x"></i></a>
+                        <a href="https://github.com/Mustafaygt66" target="_blank"><i class="fab fa-github fa-2x"></i></a>
+                        <a href="https://www.instagram.com/mutektech/" target="_blank"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>İletişim & Adres</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2 text-info"></i> Ankara, Ostim / Türkiye</li>
+                        <li><i class="fas fa-phone-alt me-2 text-info"></i> +90 551 169 8146</li>
+                        <li><i class="fas fa-envelope me-2 text-info"></i> info@mutektech.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Hızlı Linkler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#anasayfa"><i class="fas fa-angle-right me-1"></i> Ana Sayfa</a></li>
+                        <li><a href="#teknoloji"><i class="fas fa-angle-right me-1"></i> Teknolojiler</a></li>
+                        <li><a href="#indirmeler"><i class="fas fa-angle-right me-1"></i> İndirmeler</a></li>
+                        <li><a href="#entegrasyon"><i class="fas fa-angle-right me-1"></i> Entegrasyon Kılavuzu</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <div class="text-center small text-secondary">© 2026 MUTEK Teknoloji - Tüm hakları saklıdır. | Versiyon 1.0 | Otonomi ve savunma yazılımları</div>
+        </div>
+    </footer>
+
+    <!-- TOAST BİLDİRİM -->
+    <div id="downloadToast" class="toast-notification">
+        <i class="fas fa-spinner fa-pulse me-2"></i> <span id="toastMessage">İndirme başlatılıyor...</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: false, mirror: true, offset: 40 });
+        
+        // Toast bildirimi gösterme fonksiyonu
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('downloadToast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.innerHTML = isError ? `<i class="fas fa-exclamation-triangle me-2"></i> ${message}` : `<i class="fas fa-check-circle me-2"></i> ${message}`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // İndirme butonları için event listener (sayfa yüklendikten sonra)
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const fileName = this.getAttribute('data-file');
+                const filePath = this.getAttribute('href');
+                
+                // Eğer href boş veya "#" ise engelle
+                if (!filePath || filePath === '#' || filePath === '') {
+                    e.preventDefault();
+                    showToast('Dosya yolu bulunamadı!', true);
+                    return;
+                }
+                
+                showToast(`${fileName} indiriliyor...`);
+                
+                // Küçük bir gecikme ile toast gösterimi için
+                setTimeout(() => {
+                    // Normal link davranışına izin ver (download başlasın)
+                    // Ancak öncesinde dosyanın var olup olmadığını kontrol edemeyiz, tarayıcı halledecek
+                }, 100);
+            });
+        });
+
+        // Dosya yoksa veya indirme hatası olursa yakalayamayız ama kullanıcıya bilgi veririz
+        // Ek olarak konsola bilgi yazdır
+        console.log('İndirme butonları aktif. Dosyalar assets/downloads/ klasöründe olmalıdır.');
+    </script>
+</body>
+</html>
